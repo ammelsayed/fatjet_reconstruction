@@ -166,7 +166,7 @@ def plot_efficiency_with_correlations(name, fatjet_hists, dijet_hists, corr_tree
 
     # the frame provides the shared 0-1200 GeV range of the 2D histogram below
     frame = pad_top.DrawFrame(0.0, 0.0, 1200.0, 1.65)
-    frame.GetYaxis().SetTitle("#epsilon_{reco.} (%)")
+    frame.GetYaxis().SetTitle("#epsilon_{matching} (%)")
     frame.GetXaxis().SetLabelSize(0)   # shared axis: labelled by the 2D histogram below
     frame.GetXaxis().SetNdivisions(506, True)
     bands = []
@@ -184,9 +184,9 @@ def plot_efficiency_with_correlations(name, fatjet_hists, dijet_hists, corr_tree
 
     draw_label_block([
         "#scale[1.1]{#bf{#sqrt{s} = %s TeV, %s fb^{-1}}}" % (13.6, 500),
-        "Ak10-jet vs Dijet (Ak4) Reco. Efficiency (%)",
-        "Ak10-jet: #DeltaR(W, J_{reco.}) #leq 1.0",
-        "Dijet (Ak4): #DeltaR(q, j) #leq 0.4",
+        "Ak10-jet vs Dijet (Ak4) Matching Eff. (%)",
+        "Ak10-jet: #it{#DeltaR}(#it{W}, J_{reco.}) #leq 1.0",
+        "Dijet (Ak4): #it{#DeltaR}(q_{1}, j_{1}) #leq 0.4 & #it{#DeltaR}(q_{2}, j_{2}) #leq 0.4",
         "Clopper-Pearson @ 95% CL"
     ], text_size=0.038, step=0.06)
 
@@ -206,7 +206,7 @@ def plot_efficiency_with_correlations(name, fatjet_hists, dijet_hists, corr_tree
     h2.GetXaxis().SetNdivisions(506)
     # the bottom panel text is enlarged to the same absolute size as the top
     # panel, where the ATLAS style uses 0.05 of the pad height
-    h2.GetXaxis().SetTitle("Truth p_{T} [GeV]")
+    h2.GetXaxis().SetTitle("Truth #it{p_{T}^{W}} [GeV]")
     set_pixel_text(h2.GetXaxis(), 23, 23)
     h2.GetYaxis().SetTitle("#it{#DeltaR}(#it{q_{1}, q_{2}})")
     h2.GetYaxis().SetNdivisions(1010)
